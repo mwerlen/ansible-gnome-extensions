@@ -17,8 +17,10 @@
   loop: "{{ gnome_extension_ids }}"
   check_mode: no
   register: r_gnome_extension_info
+  ignore_errors: yes
 
 - include_tasks: install_extension.yml
   vars:
     gnome_extension_info: "{{ item.json }}"
   loop: "{{ r_gnome_extension_info.results }}"
+  when: item.status == 200
